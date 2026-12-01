@@ -3,7 +3,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
 import { toast } from "sonner";
 import {
@@ -31,6 +31,9 @@ import { logout } from "@/service/logout";
 const navItems = [
   { label: "Home", href: "/" },
   { label: "Properties", href: "/properties" },
+  { label: "About Us", href: "/about" },
+  { label: "Contact", href: "/contact" },
+  { label: "FAQ", href: "/faq" },
 ];
 
 type Role = "TENANT" | "LANDLORD" | "ADMIN";
@@ -64,6 +67,9 @@ const dashboardRoutes: Record<Role, string> = {
 
 export function Navbar({ user }: NavbarProps) {
   const router = useRouter();
+  const pathname = usePathname();
+  const isActive = (href: string) =>
+    pathname === href || (href !== "/" && pathname.startsWith(`${href}/`));
   const [isLoggingOut, setIsLoggingOut] = useState(false);
   const [imageError, setImageError] = useState(false);
 
@@ -138,12 +144,15 @@ export function Navbar({ user }: NavbarProps) {
         </Link>
 
         {/* Navigation Links */}
-        <div className="hidden items-center gap-8 md:flex">
+        <div className="hidden items-center gap-5 lg:flex">
           {navItems.map((item) => (
             <Link
               key={item.href}
               href={item.href}
-              className="text-sm font-medium text-muted-foreground transition-colors hover:text-primary"
+              aria-current={isActive(item.href) ? "page" : undefined}
+              className={`text-sm font-medium transition-colors hover:text-primary ${
+                isActive(item.href) ? "text-primary" : "text-muted-foreground"
+              }`}
             >
               {item.label}
             </Link>
@@ -234,7 +243,7 @@ export function Navbar({ user }: NavbarProps) {
               </DropdownMenuContent>
             </DropdownMenu>
           ) : (
-            <div className="hidden items-center gap-3 md:flex">
+            <div className="hidden items-center gap-3 lg:flex">
               <Button variant="ghost" asChild>
                 <Link href="/auth/login">Login</Link>
               </Button>
@@ -250,16 +259,22 @@ export function Navbar({ user }: NavbarProps) {
           {/* Mobile Menu */}
           <Sheet>
             <SheetTrigger asChild>
-              <Button variant="ghost" size="icon" aria-label="Open navigation" className="md:hidden">
+              <Button variant="ghost" size="icon" aria-label="Open navigation" className="lg:hidden">
                 <Menu size={20} />
               </Button>
             </SheetTrigger>
-            <SheetContent side="right" className="w-64 p-5 md:hidden">
+            <SheetContent side="right" className="w-64 p-5 lg:hidden">
               <SheetTitle className="sr-only">Navigation</SheetTitle>
               <div className="mt-10 flex flex-col gap-2">
                 {navItems.map((item) => (
                   <SheetClose asChild key={item.href}>
-                    <Link href={item.href} className="rounded-md px-3 py-2 text-sm hover:bg-accent">
+                    <Link
+                      href={item.href}
+                      aria-current={isActive(item.href) ? "page" : undefined}
+                      className={`rounded-md px-3 py-2 text-sm hover:bg-accent ${
+                        isActive(item.href) ? "bg-primary/10 font-semibold text-primary" : ""
+                      }`}
+                    >
                       {item.label}
                     </Link>
                   </SheetClose>

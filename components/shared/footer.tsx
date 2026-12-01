@@ -6,8 +6,8 @@ const Footer =()=> {
   return (
     <footer className="border-t border-border bg-muted/40 sticky">
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-        <div className="flex flex-col justify-between gap-8 md:flex-row">
-          <div className="max-w-sm space-y-3">
+        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="max-w-sm space-y-3 sm:col-span-2 lg:col-span-1">
             <Link
               href="/"
               className="text-2xl font-bold tracking-tight"
@@ -38,18 +38,33 @@ const Footer =()=> {
                 Properties
               </Link>
 
+              <Link href="/about" className="hover:text-primary">
+                About Us
+              </Link>
+
               <Link
-                href="/login"
+                href="/auth/login"
                 className="hover:text-primary"
               >
                 Login
               </Link>
 
               <Link
-                href="/register"
+                href="/auth/register"
                 className="hover:text-primary"
               >
                 Register
+              </Link>
+            </div>
+          </div>
+          <div className="space-y-3">
+            <h3 className="text-sm font-semibold">Help Links</h3>
+            <div className="flex flex-col gap-3 text-sm text-muted-foreground">
+              <Link href="/contact" className="hover:text-primary">
+                Contact
+              </Link>
+              <Link href="/faq" className="hover:text-primary">
+                FAQ
               </Link>
             </div>
           </div>
