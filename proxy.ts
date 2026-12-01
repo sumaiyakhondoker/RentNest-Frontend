@@ -8,7 +8,15 @@ import { getNewAccessToken } from "./service/refreshToken";
 import { JwtPayload } from "jsonwebtoken";
 
 const AUTH_ROUTES = ["/auth/login", "/auth/register"];
-const PUBLIC_ROUTES = ["/", "/properties", "/auth/login", "/auth/register"];
+const PUBLIC_ROUTES = [
+  "/",
+  "/properties",
+  "/about",
+  "/contact",
+  "/faq",
+  "/auth/login",
+  "/auth/register",
+];
 
 export async function proxy(request: NextRequest) {
   const pathname = request.nextUrl.pathname;
