@@ -63,6 +63,12 @@ The platform connects tenants and landlords, providing property listings, rental
 ### Landlord Dashboard
 ![Landlord Dashboard](./screenshots/landlord-dashboard.png)
 
+### Tenant Dashboard
+![Tenant Dashboard](./screenshots/tenant-dashboard.png)
+
+### Admin Dashboard
+![Admin Dashboard](./screenshots/admin-dashboard.png)
+
 ## Getting Started
 
 ### 1. Clone the Repository
