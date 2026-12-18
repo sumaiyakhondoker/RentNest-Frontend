@@ -49,6 +49,20 @@ The platform connects tenants and landlords, providing property listings, rental
 | Package Manager | pnpm |
 | Deployment | Vercel |
 
+## Screenshots
+
+### Homepage
+![Homepage](./screenshots/homepage.png)
+
+### Property Listings
+![Property Listings](./screenshots/properties.png)
+
+### Property Details
+![Property Details](./screenshots/property-details.png)
+
+### Landlord Dashboard
+![Landlord Dashboard](./screenshots/landlord-dashboard.png)
+
 ## Getting Started
 
 ### 1. Clone the Repository
